@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Patient Queue</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+padding:0;
+text-align:center;
+background: linear-gradient(270deg,#ff9a9e,#fad0c4,#a18cd1,#84fab0);
+background-size: 600% 600%;
+animation: gradientMove 10s infinite;
+overflow:hidden;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* floating bubbles */
+
+.bubble{
+position:absolute;
+bottom:-100px;
+width:40px;
+height:40px;
+background:rgba(255,255,255,0.4);
+border-radius:50%;
+animation: float 10s infinite;
+}
+
+.bubble:nth-child(1){left:10%;animation-duration:8s;}
+.bubble:nth-child(2){left:30%;animation-duration:12s;}
+.bubble:nth-child(3){left:50%;animation-duration:10s;}
+.bubble:nth-child(4){left:70%;animation-duration:9s;}
+.bubble:nth-child(5){left:90%;animation-duration:11s;}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-800px);}
+}
+
+.container{
+width:420px;
+margin:auto;
+margin-top:70px;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+color:#ff4b2b;
+animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+0%{transform:scale(1);}
+25%{transform:scale(1.1);}
+50%{transform:scale(1);}
+75%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px;
+margin:8px;
+width:130px;
+border:none;
+background:linear-gradient(45deg,#ff416c,#ff4b2b);
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0px 5px 15px rgba(0,0,0,0.4);
+}
+
+#output{
+margin-top:20px;
+padding:10px;
+background:#f7f7f7;
+border-radius:8px;
+text-align:left;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+
+<div class="container">
+
+<h2>🏥 Hospital Patient Queue 💓</h2>
+
+<input type="number" id="pid" placeholder="Patient ID">
+
+<input type="number" id="priority" placeholder="Priority (1-High 2-Medium 3-Low)">
+
+<br>
+
+<button onclick="addPatient()">Add Patient</button>
+
+<button onclick="treatPatient()">Treat Patient</button>
+
+<button onclick="displayQueue()">Display Queue</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+let pq = [];
+
+function addPatient(){
+
+let id = document.getElementById("pid").value;
+let priority = document.getElementById("priority").value;
+
+if(id=="" || priority==""){
+alert("Enter all details");
+return;
+}
+
+let patient = {id:id, priority:parseInt(priority)};
+
+pq.push(patient);
+
+pq.sort((a,b)=> a.priority - b.priority);
+
+alert("Patient Added Successfully");
+
+}
+
+function treatPatient(){
+
+if(pq.length==0){
+document.getElementById("output").innerHTML="No patients in queue";
+return;
+}
+
+let patient = pq.shift();
+
+document.getElementById("output").innerHTML=
+"👨‍⚕️ Treating Patient ID: "+patient.id;
+
+}
+
+function displayQueue(){
+
+if(pq.length==0){
+document.getElementById("output").innerHTML="Queue is empty";
+return;
+}
+
+let text = "<h3>📋 Patients in Queue</h3>";
+
+pq.forEach(p=>{
+text += "🧑 Patient ID: "+p.id+" | Priority: "+p.priority+"<br>";
+});
+
+document.getElementById("output").innerHTML=text;
+
+}
+
+</script>
+
+</body>
+</html>
